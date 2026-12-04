@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model AgentRun {
+  id         String   @id @default(cuid())
+  status     String   // "SUCCESS" | "FAILED"
+  summary    String?
+  leadsFound Int      @default(0)
+  error      String?
+  createdAt  DateTime @default(now())
+  leads      Lead[]
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+  name        String
+  website     String?
+  email       String?
+  score       Int?
+  notes       String?
+  sentToSheet Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  agentRunId  String?
+  agentRun    AgentRun? @relation(fields: [agentRunId], references: [id], onDelete: SetNull)
+}
