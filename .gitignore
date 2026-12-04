@@ -30,3 +30,5 @@ prisma/.env
 .DS_Store
 *.pem
 *.log
+# Generated local service-account credentials from Prisma tooling
+/leadbot-*.json
